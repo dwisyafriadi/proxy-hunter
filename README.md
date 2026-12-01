@@ -32,13 +32,17 @@ python -m proxy_hunter
   8. Format            : ip:port
 ------------------------------------------------
   9. > MULAI BERBURU
+ 10. > CEK PROXY DARI FILE (proxies.txt)
   0. Keluar
 ================================================
 Pilih [9]:
 ```
 
-Pilih nomor untuk mengubah pengaturan, lalu `9` untuk mulai. Setelah selesai
-kembali ke menu, jadi bisa langsung coba konfigurasi lain. `0` untuk keluar.
+Pilih nomor untuk mengubah pengaturan, lalu `9` untuk berburu proxy baru atau
+`10` untuk mengecek ulang proxy yang sudah ada di file lokal (default
+`proxies.txt`, mendukung format `ip:port` maupun `scheme://ip:port`). Setelah
+selesai kembali ke menu, jadi bisa langsung coba konfigurasi lain. `0` untuk
+keluar.
 
 ### Mode flag (untuk script / otomatisasi)
 
@@ -48,6 +52,12 @@ python -m proxy_hunter --protocol socks5 --limit 20 --format url -o us_socks5.tx
 
 # Other country, tighter timeout
 python -m proxy_hunter --country JP --timeout 5
+
+# Check existing proxies from proxies.txt and keep only alive US proxies
+python -m proxy_hunter --check-file proxies.txt
+
+# Check proxies.txt across all countries without overwriting the file
+python -m proxy_hunter --check-file proxies.txt --country "" --no-save
 ```
 
 ## How it works
@@ -76,6 +86,8 @@ cached, reputation-based, or timestamp-based guesses.
 | `--max-candidates` | `0` | Check only the first N candidates (`0` = all) |
 | `-o, --output` | `proxies.txt` | Output file |
 | `--format` | `ip:port` | `ip:port` or `url` |
+| `--check-file` | `""` | Check existing proxies from a local file instead of hunting online |
+| `--no-save` | `false` | With `--check-file`, print results without writing the output file |
 
 ## Notes
 
